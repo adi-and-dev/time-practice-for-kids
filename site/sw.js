@@ -2,7 +2,7 @@
 // A project Pages origin can host several apps. Each scope owns only its cache.
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = 'time-club::' + encodeURIComponent(SCOPE.href) + '::';
-const CACHE = PREFIX + '1.0.0';
+const CACHE = PREFIX + '1.0.1';
 const files = ['index.html','app.js','engine.js','profile.js','avatar-boy.svg','avatar-girl.svg','style.css','manifest.webmanifest','icon-192.png','icon-512.png'];
 const assets = new Set(files.map(file => new URL(file, SCOPE).href));
 const index = new URL('index.html', SCOPE).href;

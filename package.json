@@ -1,6 +1,6 @@
 {
   "name": "time-practice-for-kids",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Offline-first time and clock learning PWA",
   "scripts": {

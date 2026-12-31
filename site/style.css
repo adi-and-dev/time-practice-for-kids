@@ -63,3 +63,25 @@ dialog{border:1px solid #c9e5de;border-radius:19px;padding:17px;width:min(90%,37
  .analog-question .clock-face{max-height:min(43dvh,200px)}
  .clock-figure .clock-face{max-height:min(40dvh,210px)}
 }
+
+/* While typing, fit the available visual viewport, not the full device screen.
+   The inactive Next button and footer return as soon as editing finishes. */
+html.answer-keyboard .shell{position:fixed;inset-inline:0;top:var(--keyboard-top,0px);height:var(--keyboard-height,100dvh);--gap:4px;--button:40px}
+html.answer-keyboard .top{padding-block:2px;gap:5px}
+html.answer-keyboard .nav{height:34px;min-height:34px}
+html.answer-keyboard .footer{display:none}
+html.answer-keyboard main[data-screen=quiz]{overflow-y:auto;padding-block:4px}
+html.answer-keyboard main[data-screen=quiz]>section{display:flex;flex-direction:column;height:auto;min-height:100%;gap:4px}
+html.answer-keyboard .quiz-meta,html.answer-keyboard .progress-label{font-size:12px;flex:none}
+html.answer-keyboard .question{flex:1;min-height:60px;padding:4px}
+html.answer-keyboard .typed-answer{flex:none;min-height:min-content;padding:6px;gap:4px}
+html.answer-keyboard .typed-answer input{font-size:24px;min-height:40px}
+html.answer-keyboard .typed-answer button{min-height:40px}
+html.answer-keyboard .feedback{font-size:12px;min-height:0;padding:4px 7px}
+html.answer-keyboard .quiz-next:has(button:disabled){display:none}
+
+html.answer-keyboard .analog-question{min-height:112px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+html.answer-keyboard .analog-question .clock-face{height:min(32vh,calc(var(--keyboard-height,100dvh)*.35),155px);max-height:100%;width:auto}
+html.answer-keyboard .digital-display{font-size:34px;padding:6px 12px}
+html.answer-keyboard .prompt{font-size:16px}
+html.answer-keyboard .typed-label{font-size:12px}

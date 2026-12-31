@@ -55,7 +55,7 @@ Open the [app](https://adi-and-dev.github.io/time-practice-for-kids/) in a regul
 2. Tap Share (or Page Menu, then Share) and choose Add to Home Screen.
 3. Enable Open as Web App if shown, then tap Add.
 
-The wording varies by browser and OS. **Current release: 1.0.0** (visible next to the offline status).
+The wording varies by browser and OS. **Current release: 1.0.1** (visible next to the offline status).
 
 ### Offline use and updates
 

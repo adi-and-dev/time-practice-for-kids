@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),main=$('#main'),live=$('#offline-status');
-const version='v1.0.0';
+const version='v1.0.1';
 function status(message){live.textContent=version+' · '+message;}
 const labels={analog:'Analog Clock',digital:'Digital Clock',mixed:'Mixed Clocks',basics:'Time Basics'};
 const levelLabels={easy:'Easy',medium:'Medium',challenge:'Challenge'};
@@ -11,9 +11,34 @@ const config={activity:'analog',level:'easy',count:10,timed:false,answerMode:'ch
 let profile=TimeProfile.load(),draftAvatar='boy';
 let timerId=null,deadline=0,remaining=0,updateRegistration=null,reloadPending=false;
 let screen='home',session=null,pending=null,installPrompt=null,reviewIndex=0,appInstalled=false;
-const html=s=>{main.innerHTML=s;};
+const html=s=>{main.innerHTML=s;queueAnswerViewport();};
 function displayProfile(){const name=profile?.nickname;const greeting=$('#home-greeting');if(greeting)greeting.textContent=name?'Hi, '+name+'!':'Hi, time explorer!';$('#profile-avatar').src=profile?.avatar==='girl'?'./avatar-girl.svg':'./avatar-boy.svg';}
 const focus=()=>{main.scrollTop=0;main.focus({preventScroll:true});};
+// Chrome can resize the layout viewport; Safari and older browsers may only
+// resize/pan the visual viewport. Keep the quiz shell inside the visible area.
+const viewport=window.visualViewport, root=document.documentElement;
+function syncAnswerViewport(){
+ const field=document.activeElement;
+ // A submit button must not move on pointer-down before the click fires.
+ const editing=screen==='quiz'&&field?.closest('#answer-form')&&!field.disabled&&(field.matches('input')||root.classList.contains('answer-keyboard'));
+ const h=viewport?.height||window.innerHeight;
+ const compact=!!editing&&(!viewport||Math.abs(viewport.scale-1)<.02)&&h<=600;
+ const entering=compact&&!root.classList.contains('answer-keyboard');
+ root.classList.toggle('answer-keyboard',compact);
+ if(entering)main.scrollTop=0;
+ if(compact){
+  root.style.setProperty('--keyboard-height',Math.floor(h)+'px');
+  root.style.setProperty('--keyboard-top',Math.max(0,viewport?.offsetTop||0)+'px');
+ }else{
+  root.style.removeProperty('--keyboard-height');root.style.removeProperty('--keyboard-top');
+ }
+}
+function queueAnswerViewport(){requestAnimationFrame(syncAnswerViewport);}
+document.addEventListener('focusin',syncAnswerViewport);
+document.addEventListener('focusout',queueAnswerViewport);
+window.addEventListener('resize',syncAnswerViewport);
+viewport?.addEventListener('resize',syncAnswerViewport);
+viewport?.addEventListener('scroll',syncAnswerViewport);
 function navState(){for(const el of document.querySelectorAll('[data-nav]')){if(el.dataset.nav===screen)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}}
 function setScreen(s){stopTimer();screen=s;main.dataset.screen=s;navState();if(s==='home')home();if(s==='quiz'){quiz();startTimer();}if(s==='learn')learn();if(s==='result')result();if(s==='review')review();if(s==='exit')exitScreen();focus();maybeUpdate();}
 function btn(text,action,cls='primary',disabled=false){return '<button type="button" class="'+cls+'" data-action="'+action+'" '+(disabled?'disabled':'')+'>'+text+'</button>';}
