@@ -1,0 +1,11 @@
+{
+  "name": "time-practice-for-kids",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first time and clock learning PWA",
+  "scripts": {
+    "test": "node tests/engine.cjs && node tests/security.cjs && node tests/browser.cjs",
+    "test:unit": "node tests/engine.cjs && node tests/security.cjs"
+  },
+  "devDependencies": {"playwright": "1.62.1"}
+}
